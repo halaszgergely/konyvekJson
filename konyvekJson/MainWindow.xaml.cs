@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 
@@ -75,6 +77,35 @@ namespace konyvekJson
             string jsonfile = File.ReadAllText("C:\\Users\\hgery\\source\\repos\\konyvekJson\\konyvekJson\\konyvek.json");
             konyvek = JsonSerializer.Deserialize<Konyvtar>(jsonfile).konyvtar;
             dataGrid.ItemsSource = konyvek;
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Kiado kiado = new Kiado(kiadonev.Text, int.Parse(kiadasev.Text), orszag.Text);
+                Konyv ujkonyv = new Konyv(cim.Text, new List<string>(szerzok.Text.Split(',')), kiado, int.Parse(oldalszam.Text), new List<string>(kategoriak.Text.Split(',')), int.Parse(ar.Text), elkeszult.IsChecked == true);
+                konyvek.Add(ujkonyv);
+                dataGrid.Items.Refresh();
+                jsonkiiras();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void jsonkiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            Konyvtar k = new Konyvtar();
+            k.konyvtar = konyvek;
+            string fajlba = JsonSerializer.Serialize<Konyvtar>(k, options);
+            File.WriteAllText("C:\\Users\\hgery\\source\\repos\\konyvekJson\\konyvekJson\\konyvek.json", fajlba);
         }
     }
 }
