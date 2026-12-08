@@ -19,22 +19,21 @@
       "elkeszult": true
     },
     {
-      "cim": "Az ember tragédiája",
+      "cim": "asd",
       "szerzok": [
-        "Madách Imre"
+        "sad"
       ],
       "kiado": {
-        "nev": "Osiris",
-        "kiadas_ev": 1861,
-        "orszag": "Magyarország"
+        "nev": "sad",
+        "kiadas_ev": 243,
+        "orszag": "ads"
       },
-      "oldalszam": 253,
+      "oldalszam": 134,
       "kategoriak": [
-        "Dráma",
-        "Klasszikus"
+        "sad"
       ],
-      "ar": 2990,
-      "elkeszult": true
+      "ar": 1432,
+      "elkeszult": false
     },
     {
       "cim": "Harry Potter és a bölcsek köve",

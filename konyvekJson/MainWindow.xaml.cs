@@ -121,12 +121,46 @@ namespace konyvekJson
 
         private void modositas(object sender, RoutedEventArgs e)
         {
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                try
+                {
+                    Konyv k = (Konyv)dataGrid.SelectedItem;
+                    k.cim = cim.Text;
+                    k.szerzok = new List<string>(szerzok.Text.Split(','));
+                    k.kiado.nev = kiadonev.Text;
+                    k.kiado.kiadas_ev = int.Parse(kiadasev.Text);
+                    k.kiado.orszag = orszag.Text;
+                    k.oldalszam = int.Parse(oldalszam.Text);
+                    k.kategoriak = new List<string>(kategoriak.Text.Split(','));
+                    k.ar = int.Parse(ar.Text);
+                    k.elkeszult = elkeszult.IsChecked == true;
 
+                    dataGrid.Items.Refresh();
+                    jsonkiiras();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         private void betoltes(object sender, SelectionChangedEventArgs e)
         {
-
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                Konyv k = (Konyv)dataGrid.SelectedItem;
+                cim.Text = k.cim;
+                szerzok.Text = string.Join(",", k.szerzok);
+                kiadonev.Text = k.kiado.nev;
+                kiadasev.Text = k.kiado.kiadas_ev.ToString();
+                orszag.Text = k.kiado.orszag;
+                oldalszam.Text = k.oldalszam.ToString();
+                kategoriak.Text = string.Join(",", k.kategoriak);
+                ar.Text = k.ar.ToString();
+                elkeszult.IsChecked = k.elkeszult;
+            }
         }
     }
 }
