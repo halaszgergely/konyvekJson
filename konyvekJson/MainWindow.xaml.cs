@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Controls;
 
 
 namespace konyvekJson
@@ -106,6 +107,26 @@ namespace konyvekJson
             k.konyvtar = konyvek;
             string fajlba = JsonSerializer.Serialize<Konyvtar>(k, options);
             File.WriteAllText("C:\\Users\\hgery\\source\\repos\\konyvekJson\\konyvekJson\\konyvek.json", fajlba);
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                konyvek.Remove((Konyv)dataGrid.SelectedItem);
+                dataGrid.Items.Refresh();
+                jsonkiiras();
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+
         }
     }
 }

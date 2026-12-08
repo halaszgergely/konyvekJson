@@ -161,58 +161,6 @@
       ],
       "ar": 3990,
       "elkeszult": true
-    },
-    {
-      "cim": "Pál utcai fiúk",
-      "szerzok": [
-        "Molnár Ferenc"
-      ],
-      "kiado": {
-        "nev": "Móra",
-        "kiadas_ev": 1907,
-        "orszag": "Magyarország"
-      },
-      "oldalszam": 302,
-      "kategoriak": [
-        "Ifjúsági",
-        "Klasszikus"
-      ],
-      "ar": 3490,
-      "elkeszult": true
-    },
-    {
-      "cim": "fds",
-      "szerzok": [
-        "dsf"
-      ],
-      "kiado": {
-        "nev": "cvfsfe",
-        "kiadas_ev": 5234,
-        "orszag": "erfad"
-      },
-      "oldalszam": 542,
-      "kategoriak": [
-        "dfsg"
-      ],
-      "ar": 452,
-      "elkeszult": true
-    },
-    {
-      "cim": "fds",
-      "szerzok": [
-        "dsf"
-      ],
-      "kiado": {
-        "nev": "cvfsfe",
-        "kiadas_ev": 5234,
-        "orszag": "erfad"
-      },
-      "oldalszam": 542,
-      "kategoriak": [
-        "dfsg"
-      ],
-      "ar": 452,
-      "elkeszult": true
     }
   ]
 }
