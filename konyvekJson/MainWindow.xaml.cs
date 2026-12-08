@@ -1,5 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
+
 
 namespace konyvekJson
 {
@@ -8,6 +11,11 @@ namespace konyvekJson
     /// </summary>
     public partial class MainWindow : Window
     {
+        public class Konyvtar
+        {
+            public List<Konyv> konyvtar { get; set; }
+        }
+
         public class Konyv
         {
             public string cim { get; set; }
@@ -58,6 +66,15 @@ namespace konyvekJson
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        List<Konyv> konyvek = new List<Konyv>();
+        private void feldolgozas(object sender, RoutedEventArgs e)
+        {
+            //ha nem így adom meg akkor a debug mappában lévőt olvassa be
+            string jsonfile = File.ReadAllText("C:\\Users\\hgery\\source\\repos\\konyvekJson\\konyvekJson\\konyvek.json");
+            konyvek = JsonSerializer.Deserialize<Konyvtar>(jsonfile).konyvtar;
+            dataGrid.ItemsSource = konyvek;
         }
     }
 }
